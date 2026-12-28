@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8f5" />
+  <title>Happy Birthday, Ally 🤍</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+    :root {
+      --ink: #493d43;
+      --muted: #89777f;
+      --rose: #d98f9e;
+      --rose-dark: #bd7183;
+      --cream: #fff8f5;
+      --paper: #fffdfb;
+      --line: #f0dfe0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background: radial-gradient(circle at 15% 12%, #fbe8e9 0, transparent 28%),
+                  radial-gradient(circle at 85% 75%, #f7e8d9 0, transparent 30%), var(--cream);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .page { min-height: 100vh; display: grid; place-items: center; padding: 34px 18px 60px; }
+    .hero { width: min(100%, 760px); text-align: center; position: relative; z-index: 1; }
+    .eyebrow { color: var(--rose-dark); text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; font-weight: 700; }
+    h1 { font: 600 clamp(2.8rem, 9vw, 5.6rem)/1.04 "Playfair Display", serif; margin: 14px 0 10px; letter-spacing: -.045em; }
+    h1 span { color: var(--rose-dark); }
+    .subtitle { color: var(--muted); font-size: clamp(.95rem, 2.6vw, 1.08rem); margin: 0 auto 24px; max-width: 480px; line-height: 1.7; }
+    .cake-wrap { width: 260px; height: 230px; margin: 10px auto 20px; position: relative; }
+    .cake { position: absolute; width: 190px; height: 112px; left: 35px; bottom: 17px; }
+    .cake-top { position: absolute; top: 0; left: 0; width: 190px; height: 40px; border-radius: 50%; background: #f8cbd0; border: 3px solid #e9aeb8; z-index: 3; }
+    .cake-body { position: absolute; top: 19px; width: 190px; height: 83px; border-radius: 0 0 18px 18px; background: repeating-linear-gradient(180deg,#f4b9c1 0 17px,#fff0e9 17px 29px); border: 3px solid #e9aeb8; border-top: 0; }
+    .icing { position: absolute; z-index: 4; top: 26px; left: 2px; width: 186px; height: 22px; display: flex; justify-content: space-around; }
+    .icing i { width: 15px; height: 22px; background: #fff0ed; border-radius: 0 0 10px 10px; }
+    .plate { position: absolute; bottom: 7px; left: 16px; width: 228px; height: 19px; border-radius: 50%; background: #ead9d8; box-shadow: 0 8px 15px #9c74741c; }
+    .candle { position: absolute; z-index: 5; width: 12px; height: 53px; left: 124px; top: -43px; border-radius: 5px 5px 2px 2px; background: repeating-linear-gradient(135deg,#fff 0 7px,#e5a0ad 7px 12px); transform-origin: bottom; }
+    .flame { position: absolute; width: 16px; height: 24px; left: -2px; top: -24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: radial-gradient(circle at 65% 70%,#fff5b2 0 15%,#ffb34f 40%,#f47b55 75%); box-shadow: 0 0 20px #ffb45c99; animation: flicker .75s ease-in-out infinite alternate; }
+    .candle.blown .flame { opacity: 0; transform: translateY(-14px) scale(.2) rotate(-45deg); transition: .45s ease; }
+    .smoke { position: absolute; top: -33px; left: 3px; width: 8px; height: 23px; border-right: 2px solid #b9a9a8; border-radius: 50%; opacity: 0; }
+    .candle.blown .smoke { opacity: .7; animation: smoke 1.4s ease-out forwards; }
+    @keyframes flicker { from { transform: rotate(-5deg) scale(.92); } to { transform: rotate(5deg) scale(1.08); } }
+    @keyframes smoke { to { transform: translate(9px,-20px) scale(1.5); opacity: 0; } }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; }
+    .btn { border: 0; border-radius: 999px; padding: 13px 22px; cursor: pointer; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { color: white; background: var(--rose-dark); box-shadow: 0 8px 22px #bd718333; }
+    .secondary { color: var(--rose-dark); background: #fff; border: 1px solid var(--line); }
+    .hint { margin-top: 15px; font-size: .78rem; color: #a18d94; }
+    .letter-section { width: min(100%, 720px); margin: 0 auto 70px; padding: 0 18px; display: none; animation: rise .7s ease both; }
+    .letter-section.show { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .letter { position: relative; background: var(--paper); padding: clamp(25px, 6vw, 54px); border: 1px solid #f2e5e1; border-radius: 8px; box-shadow: 0 22px 65px #78545b12; }
+    .letter:before { content: ""; position: absolute; inset: 10px; border: 1px solid #f6e9e6; pointer-events: none; }
+    .letter-head { text-align: center; color: var(--rose-dark); font: 600 1.45rem "Playfair Display", serif; margin-bottom: 25px; }
+    .letter p { position: relative; font-size: .98rem; line-height: 1.9; color: #62545a; margin: 0 0 17px; }
+    .signature { margin-top: 28px !important; color: var(--rose-dark) !important; font-family: "Playfair Display",serif; font-size: 1.18rem !important; }
+    .footer { text-align: center; color: #a18d94; font-size: .78rem; margin-top: 22px; }
+    .floating { position: fixed; color: #e7a8b2; opacity: .6; pointer-events: none; animation: floatUp linear infinite; z-index: 0; }
+    @keyframes floatUp { from { transform: translateY(110vh) rotate(0); opacity: 0; } 15% { opacity: .6; } to { transform: translateY(-15vh) rotate(35deg); opacity: 0; } }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+    .confetto { position: absolute; top: -15px; width: 8px; height: 13px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate3d(var(--drift),110vh,0) rotate(760deg); } }
+    .tiny-heart { color: #d98f9e; }
+    @media (max-width: 480px) {
+      .page { padding-top: 45px; }
+      .cake-wrap { transform: scale(.9); margin: 0 auto 8px; }
+      .letter p { font-size: .92rem; line-height: 1.85; }
+      .btn { width: 100%; max-width: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="confetti" aria-hidden="true"></div>
+  <main>
+    <section class="page">
+      <div class="hero">
+        <div class="eyebrow">A little something for you</div>
+        <h1>Happy Birthday,<br><span>Allyyy!</span> 🤍</h1>
+        <p class="subtitle">A little celebration, a little sweetness, and a letter written from the heart.</p>
+        <div class="cake-wrap" aria-label="Illustration of a birthday cake with a candle">
+          <div class="plate"></div>
+          <div class="cake">
+            <div class="cake-top"></div><div class="cake-body"></div>
+            <div class="icing"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="candle" id="candle"><div class="flame"></div><div class="smoke"></div></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="blowBtn">Make a wish ✨</button>
+          <button class="btn secondary" id="letterBtn">Open your letter 💌</button>
+        </div>
+        <div class="hint" id="hint">Make a wish and blow out the candle!</div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letterSection">
+      <article class="letter">
+        <div class="letter-head">A letter for Ally <span class="tiny-heart">♡</span></div>
+        <p>Happy birthday, Allyyy!!🤍</p>
+        <p>First of all, I hope today reminds you of how special and loved you are. I hope this new chapter of your life brings you so many beautiful things, genuine happiness, peaceful days, and reasons to smile even on the days when things don't go as planned.</p>
+        <p>I know life isn't always easy, and sometimes you might find yourself dealing with things that other people don't even notice. But I hope you never forget that you deserve the same kindness, patience, and understanding that you so freely give to others. You don't always have to be strong, you don't always have to have everything figured out, and you don't have to be okay all the time.</p>
+        <p>I hope you continue growing into the person you want to become, discovering new things, achieving the little and big things you've been dreaming of, and making memories that you'll look back on with a grateful heart.</p>
+        <p>May this year be gentler to you. May you meet people who appreciate you genuinely, experience love that feels safe, and find happiness in the simplest moments.</p>
+        <p>And lastly, please don't be too hard on yourself, okay? You're doing better than you probably realize.</p>
+        <p>Enjoy your special day, Ally! You deserve all the good things life has to offer. Here's to another year of becoming, growing, and beautiful little surprises along the way. Happy birthday once again!! 🤍</p>
+        <p class="signature">From my heart, with love (as a friend)<br>-Gerald</p>
+      </article>
+      <div class="footer">Made with care, just for your special day <span class="tiny-heart">♡</span></div>
+    </section>
+  </main>
+
+  <script>
+    const confettiLayer = document.getElementById('confetti');
+    const candle = document.getElementById('candle');
+    const hint = document.getElementById('hint');
+    const letterSection = document.getElementById('letterSection');
+    let blown = false;
+
+    function celebrate(amount = 100) {
+      const colors = ['#e7a1ae', '#f4c6a8', '#d9b8d0', '#f5d98e', '#b9cdbb', '#ffffff'];
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetto';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+        piece.style.setProperty('--drift', (Math.random() * 220 - 110) + 'px');
+        piece.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        piece.style.animationDelay = (Math.random() * .7) + 's';
+        confettiLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 6000);
+      }
+    }
+
+    document.getElementById('blowBtn').addEventListener('click', () => {
+      if (!blown) {
+        candle.classList.add('blown');
+        blown = true;
+        hint.textContent = 'Wish made! May this year bring you beautiful things. 🤍';
+        document.getElementById('blowBtn').textContent = 'Celebrate again 🎉';
+      }
+      celebrate(130);
+    });
+
+    document.getElementById('letterBtn').addEventListener('click', () => {
+      letterSection.classList.add('show');
+      letterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      celebrate(45);
+    });
+
+    // Gentle floating hearts in the background
+    for (let i = 0; i < 13; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'floating';
+      heart.textContent = i % 2 ? '♡' : '✧';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (13 + Math.random() * 15) + 'px';
+      heart.style.animationDuration = (12 + Math.random() * 15) + 's';
+      heart.style.animationDelay = (-Math.random() * 20) + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
